@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API academica generada</title>
+    <style>
+      :root {
+        --bg: #f4efe7;
+        --panel: #fffaf3;
+        --ink: #1f2937;
+        --muted: #5f6b7a;
+        --line: #dccfbf;
+        --accent: #0f766e;
+        --accent-soft: #d7f3ef;
+        --warn: #9a3412;
+        --code: #1a202c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background:
+          radial-gradient(circle at top left, rgba(15, 118, 110, 0.14), transparent 28%),
+          linear-gradient(180deg, #f7f2ea 0%, #efe4d3 100%);
+        color: var(--ink);
+      }
+
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.1;
+        margin: 0 0 16px;
+      }
+
+      p,
+      li {
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .hero {
+        background: rgba(255, 250, 243, 0.86);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 32px;
+        box-shadow: 0 18px 60px rgba(79, 70, 58, 0.09);
+      }
+
+      .hero-note {
+        display: inline-block;
+        margin-bottom: 16px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 14px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .grid {
+        display: grid;
+        gap: 20px;
+        margin-top: 28px;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 12px 40px rgba(79, 70, 58, 0.08);
+      }
+
+      .mono,
+      code,
+      pre {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      }
+
+      code {
+        color: var(--code);
+        background: #f2eadf;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+
+      pre {
+        overflow-x: auto;
+        padding: 16px;
+        border-radius: 16px;
+        background: #1f2937;
+        color: #f9fafb;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        vertical-align: top;
+        border-top: 1px solid var(--line);
+      }
+
+      th {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      .warning {
+        border-left: 5px solid var(--warn);
+        padding-left: 16px;
+        color: var(--warn);
+      }
+
+      .resource-title {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        padding: 5px 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <span class="hero-note">Documentacion generada</span>
+        <h1>API academica con CRUD completo</h1>
+        <p>
+          Esta API expone todas las tablas del esquema academico con todos sus campos y todas las
+          operaciones HTTP principales habilitadas. Se ha implementado exactamente con las
+          decisiones solicitadas: sin autenticacion, sin permisos por rol y sin rate limiting.
+        </p>
+        <p class="warning">
+          Riesgo aceptado: cualquier cliente con acceso a la aplicacion puede leer, crear,
+          actualizar y borrar cualquier registro expuesto por la API.
+        </p>
+      </section>
+
+      <section class="grid two">
+        <article class="card">
+          <h2>Base URL</h2>
+          <p><code>/api</code></p>
+          <h3>Formato de respuesta</h3>
+          <p>JSON para todas las operaciones.</p>
+          <h3>Autenticacion</h3>
+          <p>Ninguna.</p>
+          <h3>Rate limiting</h3>
+          <p>No implementado.</p>
+        </article>
+
+        <article class="card">
+          <h2>Convenciones</h2>
+          <ul>
+            <li><code>GET /api/recurso</code> lista con filtros por query string.</li>
+            <li><code>POST /api/recurso</code> crea un registro.</li>
+            <li><code>GET /api/recurso/:id</code> devuelve un detalle.</li>
+            <li><code>PUT /api/recurso/:id</code> reemplaza usando todos los campos.</li>
+            <li><code>PATCH /api/recurso/:id</code> actualiza parcialmente.</li>
+            <li><code>DELETE /api/recurso/:id</code> elimina fisicamente el registro.</li>
+          </ul>
+          <p>
+            En claves compuestas, <code>:id</code> se construye con valores separados por comas en
+            el orden de la clave primaria.
+          </p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Matriz de recursos</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Tabla</th>
+              <th>Clave primaria</th>
+              <th>Campos</th>
+              <th>Metodos</th>
+              <th>Filtros permitidos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/api/cursos</code></td>
+              <td><code>curso</code></td>
+              <td><code>id</code></td>
+              <td><code>id</code>, <code>titulo</code>, <code>descripcion</code></td>
+              <td>GET, POST, PUT, PATCH, DELETE</td>
+              <td><code>id</code>, <code>titulo</code>, <code>descripcion</code></td>
+            </tr>
+            <tr>
+              <td><code>/api/estudiantes</code></td>
+              <td><code>estudiante</code></td>
+              <td><code>id</code></td>
+              <td>
+                <code>id</code>, <code>nombre</code>, <code>email</code>,
+                <code>fecha_inscripcion</code>
+              </td>
+              <td>GET, POST, PUT, PATCH, DELETE</td>
+              <td>
+                <code>id</code>, <code>nombre</code>, <code>email</code>,
+                <code>fecha_inscripcion</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>/api/modulos</code></td>
+              <td><code>modulo</code></td>
+              <td><code>id</code></td>
+              <td>
+                <code>id</code>, <code>titulo</code>, <code>descripcion</code>,
+                <code>id_curso</code>
+              </td>
+              <td>GET, POST, PUT, PATCH, DELETE</td>
+              <td>
+                <code>id</code>, <code>titulo</code>, <code>descripcion</code>,
+                <code>id_curso</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>/api/estudiante-califica-modulo</code></td>
+              <td><code>estudiante_califica_modulo</code></td>
+              <td><code>id_estudiante,id_modulo</code></td>
+              <td>
+                <code>puntuacion</code>, <code>comentario</code>, <code>id_estudiante</code>,
+                <code>id_modulo</code>
+              </td>
+              <td>GET, POST, PUT, PATCH, DELETE</td>
+              <td>
+                <code>puntuacion</code>, <code>comentario</code>, <code>id_estudiante</code>,
+                <code>id_modulo</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>/api/estudiante-registra-curso</code></td>
+              <td><code>estudiante_registra_curso</code></td>
+              <td><code>id_curso,id_estudiante</code></td>
+              <td><code>id_curso</code>, <code>id_estudiante</code></td>
+              <td>GET, POST, PUT, PATCH, DELETE</td>
+              <td><code>id_curso</code>, <code>id_estudiante</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="resource-title">
+            <h2>Cursos</h2>
+            <span class="tag">/api/cursos</span>
+          </div>
+          <p>Recurso completo de cursos.</p>
+          <pre>curl http://localhost:3000/api/cursos?orderBy=id&amp;orderDirection=asc</pre>
+          <pre>curl -X POST http://localhost:3000/api/cursos \
+  -H "Content-Type: application/json" \
+  -d '{"id":4,"titulo":"Algebra lineal","descripcion":"Matrices y vectores"}'</pre>
+          <pre>curl http://localhost:3000/api/cursos/4</pre>
+          <pre>curl -X PATCH http://localhost:3000/api/cursos/4 \
+  -H "Content-Type: application/json" \
+  -d '{"descripcion":"Matrices, vectores y transformaciones"}'</pre>
+          <pre>curl -X DELETE http://localhost:3000/api/cursos/4</pre>
+        </article>
+
+        <article class="card">
+          <div class="resource-title">
+            <h2>Estudiantes</h2>
+            <span class="tag">/api/estudiantes</span>
+          </div>
+          <p>CRUD completo con todos los campos, incluido <code>email</code>.</p>
+          <pre>curl http://localhost:3000/api/estudiantes?email=ana@example.com</pre>
+          <pre>curl -X POST http://localhost:3000/api/estudiantes \
+  -H "Content-Type: application/json" \
+  -d '{"id":5,"nombre":"Ana","email":"ana@example.com","fecha_inscripcion":"2026-04-19"}'</pre>
+          <pre>curl -X PUT http://localhost:3000/api/estudiantes/5 \
+  -H "Content-Type: application/json" \
+  -d '{"id":5,"nombre":"Ana Ruiz","email":"ana.ruiz@example.com","fecha_inscripcion":"2026-04-19"}'</pre>
+        </article>
+
+        <article class="card">
+          <div class="resource-title">
+            <h2>Modulos</h2>
+            <span class="tag">/api/modulos</span>
+          </div>
+          <p>CRUD completo de modulos con relacion directa a curso mediante <code>id_curso</code>.</p>
+          <pre>curl http://localhost:3000/api/modulos?id_curso=1</pre>
+          <pre>curl -X POST http://localhost:3000/api/modulos \
+  -H "Content-Type: application/json" \
+  -d '{"id":20,"titulo":"Integrales","descripcion":"Calculo integral","id_curso":1}'</pre>
+        </article>
+
+        <article class="card">
+          <div class="resource-title">
+            <h2>Calificaciones</h2>
+            <span class="tag">/api/estudiante-califica-modulo</span>
+          </div>
+          <p>
+            Recurso con clave compuesta. El detalle usa
+            <code>/api/estudiante-califica-modulo/:id_estudiante,:id_modulo</code>.
+          </p>
+          <pre>curl http://localhost:3000/api/estudiante-califica-modulo?id_estudiante=1&amp;id_modulo=10</pre>
+          <pre>curl -X POST http://localhost:3000/api/estudiante-califica-modulo \
+  -H "Content-Type: application/json" \
+  -d '{"id_estudiante":1,"id_modulo":10,"puntuacion":9,"comentario":"Gran avance"}'</pre>
+          <pre>curl http://localhost:3000/api/estudiante-califica-modulo/1,10</pre>
+        </article>
+
+        <article class="card">
+          <div class="resource-title">
+            <h2>Registros de curso</h2>
+            <span class="tag">/api/estudiante-registra-curso</span>
+          </div>
+          <p>
+            Recurso con clave compuesta. El detalle usa
+            <code>/api/estudiante-registra-curso/:id_curso,:id_estudiante</code>.
+          </p>
+          <pre>curl http://localhost:3000/api/estudiante-registra-curso?id_curso=1</pre>
+          <pre>curl -X POST http://localhost:3000/api/estudiante-registra-curso \
+  -H "Content-Type: application/json" \
+  -d '{"id_curso":1,"id_estudiante":5}'</pre>
+          <pre>curl -X DELETE http://localhost:3000/api/estudiante-registra-curso/1,5</pre>
+        </article>
+      </section>
+    </main>
+  </body>
+  </html>
